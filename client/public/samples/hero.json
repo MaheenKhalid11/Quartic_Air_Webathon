@@ -1,0 +1,12 @@
+{
+  "image": "sample-tb-1.png",
+  "heatmap": "sample-tb-1-heatmap.png",
+  "tb": 0.9966,
+  "level": "high",
+  "top": {
+    "name": "Lung Opacity",
+    "score": 0.7822
+  },
+  "findingsModel": "densenet121-res224-all",
+  "tbHead": "logreg-v1"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "sample-tb-1.png",
+    "label": "tb",
+    "source": "Tuberculosis-37.png"
+  },
+  {
+    "file": "sample-tb-2.png",
+    "label": "tb",
+    "source": "Tuberculosis-190.png"
+  },
+  {
+    "file": "sample-normal-1.png",
+    "label": "normal",
+    "source": "Normal-1287.png"
+  },
+  {
+    "file": "sample-normal-2.png",
+    "label": "normal",
+    "source": "Normal-1713.png"
+  }
+]
