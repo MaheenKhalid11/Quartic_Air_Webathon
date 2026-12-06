@@ -6,7 +6,8 @@ const schema = z.object({
   MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   CLIENT_URL: z.string().default('http://localhost:5173'),
-  AI_SERVICE_URL: z.string().default('http://localhost:8000'),
+  // Empty = run the model in-process (ONNX). Set it to use the separate Python ai-service.
+  AI_SERVICE_URL: z.string().default(''),
   AI_SERVICE_KEY: z.string().default(''),
   CLOUDINARY_CLOUD_NAME: z.string().default(''),
   CLOUDINARY_API_KEY: z.string().default(''),
@@ -27,3 +28,4 @@ if (!parsed.success) {
 export const env = parsed.data;
 export const isProd = env.NODE_ENV === 'production';
 export const clientOrigins = env.CLIENT_URL.split(',').map((s) => s.trim()).filter(Boolean);
+export const useRemoteAi = Boolean(env.AI_SERVICE_URL.trim());

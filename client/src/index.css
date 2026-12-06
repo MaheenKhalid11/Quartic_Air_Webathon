@@ -32,10 +32,11 @@
   --color-risk-mid: var(--risk-mid);
   --color-risk-low: var(--risk-low);
 
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --font-urdu: "Noto Nastaliq Urdu", "IBM Plex Sans", serif;
+  /* Display (headings, wordmark, large numerals). Kept under the "serif" token name used across the app. */
+  --font-serif: "Sora", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-urdu: "Noto Nastaliq Urdu", "Plus Jakarta Sans", serif;
 
   --text-xs: 12px;
   --text-sm: 14px;
@@ -70,9 +71,9 @@
   }
   h1, h2, h3 {
     font-family: var(--font-serif);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
   }
   html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3 {
     font-family: var(--font-urdu);
@@ -100,14 +101,15 @@
     font-weight: 500;
     font-size: 15px;
     border: 1px solid transparent;
-    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out, box-shadow 150ms ease-out;
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
   }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-primary { background: var(--accent); color: var(--accent-ink); }
-  .btn-primary:hover:not(:disabled) { background: #194e3d; }
+  .btn-primary:hover:not(:disabled) { background: #194e3d; box-shadow: 0 6px 18px -8px rgba(31, 95, 74, 0.55); }
   .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
   .btn-secondary:hover:not(:disabled) { border-color: var(--ink-3); }
   .btn-ghost { background: transparent; color: var(--ink-2); }
@@ -124,6 +126,26 @@
   }
   .field:focus { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
   .rule { border-top: 1px solid var(--line); }
+  .lift { transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out; }
+  .lift:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(22, 25, 28, 0.35); }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
+  }
+  .chip:hover { border-color: var(--ink-3); color: var(--ink); }
+  .chip:active { transform: scale(0.97); }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  input[type="range"].range { accent-color: var(--accent); width: 100%; }
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 12px;

@@ -60,7 +60,10 @@ export function RequireAuth({ children, role }) {
   const { user, loading } = useAuth();
   const location = useLocation();
   if (loading) return <div className="mx-auto max-w-6xl px-4 py-24 text-ink-3">Loading…</div>;
-  if (!user) return <Navigate to={`/signin?next=${encodeURIComponent(location.pathname + location.search)}`} replace />;
+  if (!user) {
+    const signin = role === 'doctor' ? '/doctor/signin' : '/signin';
+    return <Navigate to={`${signin}?next=${encodeURIComponent(location.pathname + location.search)}`} replace />;
+  }
   if (role && !(Array.isArray(role) ? role : [role]).includes(user.role)) return <Navigate to={homeFor(user)} replace />;
   return children;
 }

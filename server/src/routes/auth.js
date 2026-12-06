@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { DoctorProfile, Profile, User } from '../models/index.js';
 import { asyncH, requireAuth, signToken } from '../middleware/auth.js';
-import { badRequest, unauthorized } from '../utils/AppError.js';
+import { AppError, badRequest, unauthorized } from '../utils/AppError.js';
 
 const router = Router();
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false });
@@ -75,9 +75,15 @@ router.post('/signup-doctor', limiter, asyncH(async (req, res) => {
 }));
 
 router.post('/signin', limiter, asyncH(async (req, res) => {
-  const { email, password } = z.object({ email: z.string().trim().toLowerCase().email(), password: z.string().min(1) }).parse(req.body);
+  const { email, password, as } = z
+    .object({ email: z.string().trim().toLowerCase().email(), password: z.string().min(1), as: z.enum(['doctor']).optional() })
+    .parse(req.body);
   const user = await User.findOne({ email }).select('+passwordHash');
   if (!user || !(await bcrypt.compare(password, user.passwordHash))) throw unauthorized('Email or password is incorrect.');
+  // The doctor portal only signs in doctor accounts.
+  if (as === 'doctor' && user.role !== 'doctor') {
+    throw new AppError(403, 'NOT_A_DOCTOR', 'This is not a doctor account. Use the patient sign-in instead.');
+  }
   res.json({ token: signToken(user), user: await withDoctor(user) });
 }));
 

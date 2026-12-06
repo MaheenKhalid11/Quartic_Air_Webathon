@@ -7,6 +7,7 @@ import { Consult, DoctorProfile, Profile, Scan } from '../models/index.js';
 import { asyncH, optionalAuth, requireAuth } from '../middleware/auth.js';
 import { badRequest, forbidden, notFound } from '../utils/AppError.js';
 import { runAnalysis } from '../services/analysis.js';
+import { background } from '../utils/background.js';
 import { destroyMany } from '../services/cloudinary.js';
 
 const router = Router();
@@ -129,7 +130,7 @@ router.post('/', scanLimiter, optionalAuth, upload.single('image'), asyncH(async
 
   const scan = await Scan.create(doc);
   res.status(201).json({ id: scan._id, guestToken });
-  setImmediate(() => runAnalysis(scan._id, req.file));
+  background(() => runAnalysis(scan._id, req.file));
 }));
 
 router.get('/', requireAuth, asyncH(async (req, res) => {

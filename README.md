@@ -67,14 +67,17 @@ npm run dev
 
 Open http://localhost:5173.
 
-## Deployment
+## Deployment (free tier, no card)
 
-Order: AI service, then API, then frontend.
+Both the website and the API run on Vercel's free Hobby plan. The model runs inside the API with ONNX Runtime (WebAssembly), so there is no separate model server to host.
 
-1. **AI service → Hugging Face Spaces.** New Space, SDK Docker, CPU basic. Push the contents of `ai-service/` (Dockerfile, `app/`, `weights/`, `requirements.txt`). Add the secret `SERVICE_KEY`. Check `https://<user>-<space>.hf.space/health`. Free Spaces sleep, so open `/health` a few minutes before a demo.
-2. **API → Render.** New Web Service from this repo, root directory `server`, build `npm install`, start `node src/index.js`. Add every variable from `server/.env.example`, with `AI_SERVICE_URL` set to the Space URL and `CLIENT_URL` set to the Vercel URL. Run `npm run seed` once from the Render shell.
-3. **Frontend → Vercel.** Import this repo, root directory `client`, framework Vite, env `VITE_API_URL=https://<render-app>.onrender.com/api`. `client/vercel.json` handles SPA routing.
-4. Update `CLIENT_URL` on Render to the final Vercel domain and redeploy.
+1. **Export the model** (only after retraining): `ai-service/.venv/Scripts/python train/export_onnx.py` writes `server/model/` and checks that the ONNX outputs match PyTorch.
+2. **API → Vercel**, project root `server`. `server/vercel.json` routes every path to `api/index.js`. Add the variables from `server/.env.example` (leave `AI_SERVICE_URL` empty) and set `CLIENT_URL` to the website URL. In MongoDB Atlas, allow access from anywhere (0.0.0.0/0), because Vercel has no fixed IPs.
+3. **Website → Vercel**, project root `client`, framework Vite, env `VITE_API_URL=https://<api-project>.vercel.app/api`.
+
+Live: https://seenascan.vercel.app (API: https://seenascan-api.vercel.app/api/health).
+
+The Python `ai-service` still works for local development or a container host: set `AI_SERVICE_URL` to use it instead of the in-process model.
 
 ## Data and credits
 

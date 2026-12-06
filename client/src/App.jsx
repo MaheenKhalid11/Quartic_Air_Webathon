@@ -3,7 +3,7 @@ import Layout from './components/Layout.jsx';
 import { AuthProvider, RequireAuth, homeFor, useAuth } from './lib/auth.jsx';
 import Landing from './pages/Landing.jsx';
 import NotFound from './pages/NotFound.jsx';
-import { SignIn, SignUp, SignUpDoctor } from './pages/Auth.jsx';
+import { DoctorSignIn, SignIn, SignUp, SignUpDoctor } from './pages/Auth.jsx';
 import ScanNew from './pages/ScanNew.jsx';
 import Analyzing from './pages/Analyzing.jsx';
 import Result from './pages/Result.jsx';
@@ -28,6 +28,7 @@ const router = createBrowserRouter([
       { path: '/signin', element: <GuestOnly><SignIn /></GuestOnly> },
       { path: '/signup', element: <GuestOnly><SignUp /></GuestOnly> },
       { path: '/signup/doctor', element: <GuestOnly><SignUpDoctor /></GuestOnly> },
+      { path: '/doctor/signin', element: <GuestOnly><DoctorSignIn /></GuestOnly> },
       { path: '/scan/new', element: <ScanNew /> },
       { path: '/scan/:id/analyzing', element: <Analyzing /> },
       { path: '/scan/:id', element: <Result /> },

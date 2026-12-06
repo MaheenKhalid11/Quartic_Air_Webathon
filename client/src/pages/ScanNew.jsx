@@ -47,6 +47,29 @@ function loadImg(src) {
   });
 }
 
+// Keep uploads well under the 4.5 MB request limit: cap the long side and use JPEG for large images.
+const MAX_SIDE = 2048;
+const MAX_BYTES = 3.8 * 1024 * 1024;
+async function shrinkForUpload(dataUrl, name) {
+  const img = await loadImg(dataUrl);
+  const original = await dataUrlToFile(dataUrl, name);
+  if (original.size <= MAX_BYTES && Math.max(img.naturalWidth, img.naturalHeight) <= MAX_SIDE) return original;
+  let side = MAX_SIDE;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const scale = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.92));
+    if (blob && blob.size <= MAX_BYTES) return new File([blob], name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+    side = Math.round(side * 0.75);
+  }
+  throw new Error('This image is too large. Try a smaller photo of the X-ray.');
+}
+
 async function analyseClientSide(src) {
   const img = await loadImg(src);
   const w = img.naturalWidth;
@@ -302,7 +325,7 @@ export default function ScanNew() {
     if (!s.consent) return setErrors({ consent: 'Please confirm to continue.' });
     setSubmitting(true);
     try {
-      const file = await dataUrlToFile(image, isSample ? 'sample.png' : 'xray.png');
+      const file = await shrinkForUpload(image, isSample ? 'sample.png' : 'xray.png');
       const fd = new FormData();
       fd.append('image', file);
       fd.append(

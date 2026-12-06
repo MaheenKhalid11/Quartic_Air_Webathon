@@ -81,7 +81,7 @@ export default function TopBar() {
   const links = [
     { to: '/#how', label: t('nav.how', 'How it works') },
     { to: '/doctors', label: t('nav.findDoctor', 'Find a doctor') },
-    { to: '/signup/doctor', label: t('nav.forDoctors', 'For doctors'), hide: !!user },
+    { to: '/doctor/signin', label: t('nav.forDoctors', 'For doctors'), hide: !!user },
   ].filter((l) => !l.hide);
 
   const switchLang = () => {

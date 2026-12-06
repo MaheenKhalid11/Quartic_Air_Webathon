@@ -1,6 +1,7 @@
 import axios from 'axios';
 import FormData from 'form-data';
-import { env } from '../config/env.js';
+import { env, useRemoteAi } from '../config/env.js';
+import { analyzeLocal } from './inference.js';
 import { Scan } from '../models/index.js';
 import { triage } from '../config/triage.js';
 import { generateReport } from './report.js';
@@ -40,7 +41,7 @@ export async function runAnalysis(scanId, file) {
       'stageTimings.upload': Date.now() - t0,
     });
 
-    const ai = await callAi(file.buffer, file.originalname, file.mimetype);
+    const ai = useRemoteAi ? await callAi(file.buffer, file.originalname, file.mimetype) : await analyzeLocal(file.buffer);
     const timings = ai.timings_ms || {};
     if (!ai.quality?.ok) {
       await set(scanId, {

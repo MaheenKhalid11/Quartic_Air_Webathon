@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import axios from 'axios';
 import { z } from 'zod';
-import { env } from '../config/env.js';
+import { env, useRemoteAi } from '../config/env.js';
+import { localHealth, modelMetrics } from '../services/inference.js';
 import { Consult, DoctorProfile, Notification, Scan, User } from '../models/index.js';
 import { asyncH, requireAuth, requireRole } from '../middleware/auth.js';
 import { notFound } from '../utils/AppError.js';
@@ -65,11 +66,20 @@ router.get('/stats', asyncH(async (req, res) => {
 }));
 
 export const system = Router();
-system.get('/ai-health', requireAuth, requireRole('admin'), asyncH(async (req, res) => {
+
+async function modelStatus() {
+  if (!useRemoteAi) {
+    const [health, metrics] = await Promise.all([localHealth(), modelMetrics()]);
+    return { reachable: true, health, metrics };
+  }
   const base = env.AI_SERVICE_URL.replace(/\/$/, '');
+  const [h, m] = await Promise.all([axios.get(`${base}/health`, { timeout: 15_000 }), axios.get(`${base}/metrics`, { timeout: 15_000 })]);
+  return { reachable: true, health: h.data, metrics: m.data };
+}
+
+system.get('/ai-health', requireAuth, requireRole('admin'), asyncH(async (req, res) => {
   try {
-    const [h, m] = await Promise.all([axios.get(`${base}/health`, { timeout: 15_000 }), axios.get(`${base}/metrics`, { timeout: 15_000 })]);
-    res.json({ reachable: true, health: h.data, metrics: m.data });
+    res.json(await modelStatus());
   } catch (err) {
     res.json({ reachable: false, error: err.message });
   }
@@ -77,10 +87,8 @@ system.get('/ai-health', requireAuth, requireRole('admin'), asyncH(async (req, r
 
 // Public: model metrics for "About the model" and the result page.
 system.get('/model', asyncH(async (req, res) => {
-  const base = env.AI_SERVICE_URL.replace(/\/$/, '');
   try {
-    const [h, m] = await Promise.all([axios.get(`${base}/health`, { timeout: 15_000 }), axios.get(`${base}/metrics`, { timeout: 15_000 })]);
-    res.json({ reachable: true, health: h.data, metrics: m.data });
+    res.json(await modelStatus());
   } catch {
     res.json({ reachable: false });
   }
