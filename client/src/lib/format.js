@@ -91,8 +91,8 @@ export const SYMPTOMS = [
 ];
 
 export const RISKS = [
-  { key: 'tbContact', en: 'Close contact with a TB patient', ur: 'ٹی بی کے مریض سے قریبی رابطہ' },
-  { key: 'previousTb', en: 'Previous TB treatment', ur: 'پہلے ٹی بی کا علاج' },
+  { key: 'tbContact', en: 'Close contact with a tuberculosis patient', ur: 'تپ دق کے مریض سے قریبی رابطہ' },
+  { key: 'previousTb', en: 'Previous tuberculosis treatment', ur: 'پہلے تپ دق کا علاج' },
   { key: 'diabetes', en: 'Diabetes', ur: 'ذیابیطس' },
   { key: 'smoker', en: 'Smoker', ur: 'تمباکو نوشی' },
   { key: 'immunocompromised', en: 'Weakened immunity (HIV, steroids, chemotherapy)', ur: 'کمزور قوت مدافعت (ایچ آئی وی، اسٹیرائڈز، کیموتھراپی)' },

@@ -81,9 +81,9 @@ const DOCTOR_POINTS = [
 ];
 
 const PREVIEW_CASES = [
-  ['high', 'Rashid, 58', 'TB 91%', '2 min ago'],
-  ['moderate', 'Ayesha, 34', 'TB 47%', '1 h ago'],
-  ['low', 'Imran, 27', 'TB 6%', 'Yesterday'],
+  ['high', 'Rashid, 58', 'Tuberculosis 91%', '2 min ago'],
+  ['moderate', 'Ayesha, 34', 'Tuberculosis 47%', '1 h ago'],
+  ['low', 'Imran, 27', 'Tuberculosis 6%', 'Yesterday'],
 ];
 
 export function DoctorSignIn() {

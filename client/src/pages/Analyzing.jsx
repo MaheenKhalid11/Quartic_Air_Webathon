@@ -10,7 +10,7 @@ const STAGES = [
   { key: 'upload', label: 'Uploading image', status: 'uploaded' },
   { key: 'quality', label: 'Checking image quality', status: 'quality' },
   { key: 'findings', label: 'Reading chest findings (18-finding model)', status: 'findings' },
-  { key: 'tb', label: 'Estimating TB likelihood', status: 'tb' },
+  { key: 'tb', label: 'Estimating tuberculosis likelihood', status: 'tb' },
   { key: 'heatmap', label: 'Generating heatmap', status: 'heatmap' },
   { key: 'report', label: 'Writing your report', status: 'report' },
 ];

@@ -97,7 +97,7 @@ export function Overview() {
             <div className="min-w-0 flex-1">
               <p className="font-medium">{last.patientSnapshot?.name}</p>
               <LevelBadge level={last.level} />
-              <p className="font-mono text-xs text-ink-3">{fmtDate(last.createdAt, 'en', true)} · TB {pct(last.tb?.score)}</p>
+              <p className="font-mono text-xs text-ink-3">{fmtDate(last.createdAt, 'en', true)} · Tuberculosis {pct(last.tb?.score)}</p>
             </div>
           </Link>
         )}
@@ -173,7 +173,7 @@ export function Scans() {
           <select className="field min-h-9 w-auto py-1" value={f.sort} onChange={set('sort')}>
             <option value="new">Newest first</option>
             <option value="old">Oldest first</option>
-            <option value="tb">Highest TB score</option>
+            <option value="tb">Highest tuberculosis score</option>
           </select>
         </label>
         {sel.length > 0 && <button type="button" className="btn btn-secondary min-h-9 text-risk-high" onClick={() => setConfirm(true)}>Delete {sel.length} selected</button>}
@@ -189,7 +189,7 @@ export function Scans() {
                 <th className="p-3 text-start font-medium">Scan</th>
                 <th className="hidden p-3 text-start font-medium sm:table-cell">Date</th>
                 <th className="p-3 text-start font-medium">Level</th>
-                <th className="hidden p-3 text-end font-medium sm:table-cell">TB</th>
+                <th className="hidden p-3 text-end font-medium sm:table-cell">Score</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -312,7 +312,7 @@ function TbChart({ points }) {
   const y = (v) => H - P - v * (H - 2 * P);
   const path = points.map((p, i) => `${i ? 'L' : 'M'}${x(p.createdAt)},${y(p.tb?.score ?? 0)}`).join(' ');
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="TB score over time" dir="ltr">
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Tuberculosis score over time" dir="ltr">
       {[0, 0.35, 0.7, 1].map((v) => (
         <g key={v}>
           <line x1={P} x2={W - P} y1={y(v)} y2={y(v)} stroke="var(--line)" strokeDasharray={v === 0.7 ? '4 4' : undefined} />
@@ -347,7 +347,7 @@ export function ProfileTimeline() {
         <h1 className="mt-2 text-[40px]">{profile.data?.profile?.name || '…'}</h1>
       </div>
       <section className="rounded-[10px] border border-line bg-surface p-4">
-        <h2 className="mb-2 flex items-center gap-2 text-[20px]"><ChartLine size={20} /> TB score over time</h2>
+        <h2 className="mb-2 flex items-center gap-2 text-[20px]"><ChartLine size={20} /> Tuberculosis score over time</h2>
         {scans.isLoading ? <Skeleton className="h-40" /> : <TbChart points={done} />}
       </section>
       {done.length >= 2 && (
@@ -357,7 +357,7 @@ export function ProfileTimeline() {
             {[[a, setA, 'First scan'], [b, setB, 'Second scan']].map(([v, setV, label]) => (
               <select key={label} className="field" value={v} onChange={(e) => setV(e.target.value)} aria-label={label}>
                 <option value="">{label}…</option>
-                {done.map((s) => <option key={s._id} value={s._id}>{fmtDate(s.createdAt)} · TB {pct(s.tb?.score)}</option>)}
+                {done.map((s) => <option key={s._id} value={s._id}>{fmtDate(s.createdAt)} · Tuberculosis {pct(s.tb?.score)}</option>)}
               </select>
             ))}
           </div>
@@ -371,7 +371,7 @@ export function ProfileTimeline() {
                   </div>
                   <figcaption className="mt-2 flex justify-between text-sm text-[#D7DBDE]">
                     <span className="font-mono">{fmtDate(s.createdAt)}</span>
-                    <span className="font-mono">TB {pct(s.tb?.score)}</span>
+                    <span className="font-mono">Tuberculosis {pct(s.tb?.score)}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -389,7 +389,7 @@ export function ProfileTimeline() {
                 <ScanThumb scan={s} size={52} />
                 <span className="flex-1">
                   <LevelBadge level={s.level} />
-                  <span className="block font-mono text-xs text-ink-3">{fmtDate(s.createdAt, 'en', true)} · TB {pct(s.tb?.score)}</span>
+                  <span className="block font-mono text-xs text-ink-3">{fmtDate(s.createdAt, 'en', true)} · Tuberculosis {pct(s.tb?.score)}</span>
                 </span>
               </button>
             </li>

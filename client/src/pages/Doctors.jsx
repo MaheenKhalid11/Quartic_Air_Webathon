@@ -15,7 +15,7 @@ import { EmptyState, Skeleton, Spinner } from '../components/ui.jsx';
 
 const TYPES = [
   ['chest', 'Chest specialist'],
-  ['tb', 'TB centre'],
+  ['tb', 'Tuberculosis centre'],
   ['hospital', 'Hospital'],
   ['clinic', 'Clinic'],
   ['radiology', 'Radiology'],
@@ -127,7 +127,7 @@ export default function Doctors() {
 
       {!loc ? (
         <div className="mt-8">
-          <EmptyState title="Where are you?" body="Use your location or search for your city to see chest specialists, TB centres and hospitals nearby." />
+          <EmptyState title="Where are you?" body="Use your location or search for your city to see chest specialists, tuberculosis centres and hospitals nearby." />
         </div>
       ) : (
         <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(340px,2fr)_3fr]">

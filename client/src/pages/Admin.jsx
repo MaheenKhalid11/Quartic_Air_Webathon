@@ -101,7 +101,7 @@ export default function Admin() {
               <dd className={ai.data?.reachable && ai.data.health?.ok ? 'text-risk-low' : 'text-risk-high'}>{ai.data?.reachable ? (ai.data.health?.ok ? 'Healthy' : 'Loading') : `Unreachable — ${ai.data?.error || ''}`}</dd>
               <dt className="text-ink-3">Findings model</dt>
               <dd className="font-mono">{ai.data?.health?.models?.findings || '—'}</dd>
-              <dt className="text-ink-3">TB head</dt>
+              <dt className="text-ink-3">Tuberculosis head</dt>
               <dd className="font-mono">{ai.data?.health?.models?.tbHead || 'not loaded (heuristic)'}</dd>
             </dl>
             {m?.test && (

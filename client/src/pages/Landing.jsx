@@ -110,7 +110,7 @@ function HeroSample() {
           <LevelBadge level={hero.level} />
         </span>
         <span className="font-mono text-sm tabular-nums">
-          TB {pct(tb)} · {findingLabel(hero.top.name, i18n.language)} {pct(top)}
+          Tuberculosis {pct(tb)} · {findingLabel(hero.top.name, i18n.language)} {pct(top)}
         </span>
       </figcaption>
     </motion.figure>
@@ -124,8 +124,8 @@ const CHECKS = [
   { key: 'nightSweats', w: 0.15, en: 'Night sweats', ur: 'رات کو پسینہ' },
   { key: 'weightLoss', w: 0.15, en: 'Unexplained weight loss', ur: 'بلا وجہ وزن میں کمی' },
   { key: 'fever', w: 0.1, en: 'Fever', ur: 'بخار' },
-  { key: 'tbContact', w: 0.1, en: 'Lives with someone who has TB', ur: 'ٹی بی کے مریض کے ساتھ رہائش' },
-  { key: 'previousTb', w: 0.05, extra: true, en: 'Had TB before', ur: 'پہلے ٹی بی ہو چکی ہے' },
+  { key: 'tbContact', w: 0.1, en: 'Lives with someone who has tuberculosis', ur: 'تپ دق کے مریض کے ساتھ رہائش' },
+  { key: 'previousTb', w: 0.05, extra: true, en: 'Had tuberculosis before', ur: 'پہلے تپ دق ہو چکی ہے' },
   { key: 'diabetes', w: 0.05, extra: true, en: 'Diabetes', ur: 'ذیابیطس' },
 ];
 
@@ -137,9 +137,9 @@ function SymptomCheck() {
   const count = Object.values(on).filter(Boolean).length;
   const band = score >= 0.45 ? 'high' : score >= 0.2 ? 'moderate' : 'low';
   const msg = {
-    low: [t('landing.qc.lowT', 'Few TB warning signs so far'), t('landing.qc.lowB', 'If you have an X-ray, a quick check can still put your mind at rest.')],
-    moderate: [t('landing.qc.midT', 'Some TB warning signs'), t('landing.qc.midB', 'Checking a chest X-ray will give you a much clearer picture.')],
-    high: [t('landing.qc.highT', 'Several TB warning signs'), t('landing.qc.highB', 'Please get checked soon. Upload your X-ray now and see a doctor this week.')],
+    low: [t('landing.qc.lowT', 'Few tuberculosis warning signs so far'), t('landing.qc.lowB', 'If you have an X-ray, a quick check can still put your mind at rest.')],
+    moderate: [t('landing.qc.midT', 'Some tuberculosis warning signs'), t('landing.qc.midB', 'Checking a chest X-ray will give you a much clearer picture.')],
+    high: [t('landing.qc.highT', 'Several tuberculosis warning signs'), t('landing.qc.highB', 'Please get checked soon. Upload your X-ray now and see a doctor this week.')],
   }[band];
   const color = { low: 'bg-risk-low', moderate: 'bg-risk-mid', high: 'bg-risk-high' }[band];
 
@@ -187,7 +187,7 @@ function SymptomCheck() {
           <Link to="/scan/new" className="btn btn-primary w-full">
             {t('nav.check', 'Check an X-ray')} <ArrowRight size={18} className="rtl:rotate-180" />
           </Link>
-          <p className="mt-3 text-xs text-ink-3">{t('landing.qc.note', 'Symptoms alone cannot rule TB in or out. Only a doctor can diagnose TB.')}</p>
+          <p className="mt-3 text-xs text-ink-3">{t('landing.qc.note', 'Symptoms alone cannot rule tuberculosis in or out. Only a doctor can diagnose tuberculosis.')}</p>
         </div>
       </div>
     </div>
@@ -233,7 +233,7 @@ function StepPreview({ i }) {
   if (i === 2)
     return (
       <div className={box}>
-        {['Image quality', '18 chest findings', 'TB score', 'Heatmap'].map((s, k) => (
+        {['Image quality', '18 chest findings', 'Tuberculosis score', 'Heatmap'].map((s, k) => (
           <motion.div key={s} initial={{ opacity: 0.25 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 + k * 0.6 }} className="flex items-center gap-3 border-b border-white/5 py-3 text-sm last:border-0">
             <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4 + k * 0.6, type: 'spring' }}>
               <CheckCircle size={18} weight="fill" className="text-[#7FC8AE]" />
@@ -248,11 +248,11 @@ function StepPreview({ i }) {
     <div className={box}>
       <div className="flex items-center justify-between">
         <span className="rounded-[4px] bg-[#F5F3EE] px-2 py-1"><LevelBadge level="moderate" /></span>
-        <span className="font-mono text-sm">TB 47%</span>
+        <span className="font-mono text-sm">Tuberculosis 47%</span>
       </div>
-      <p className="mt-4 text-sm">Get a sputum test for TB this week. Cover your mouth when coughing.</p>
+      <p className="mt-4 text-sm">Get a sputum test for tuberculosis this week. Cover your mouth when coughing.</p>
       <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A9096]">Near you</p>
-      {[['Chest clinic', '1.2 km'], ['TB centre', '2.8 km']].map(([n, d], k) => (
+      {[['Chest clinic', '1.2 km'], ['Tuberculosis centre', '2.8 km']].map(([n, d], k) => (
         <motion.div key={n} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + k * 0.15 }} className="mt-2 flex items-center gap-2 rounded-[6px] bg-lightbox-2 px-3 py-2 text-sm">
           <MapPin size={16} className="text-[#7FC8AE]" />
           <span className="flex-1">{n}</span>
@@ -273,7 +273,7 @@ function HowItWorks() {
   const steps = [
     [ClipboardText, t('landing.s1', 'Tell us about you'), t('landing.s1b', 'Age, symptoms and risk factors, in under a minute.')],
     [UploadSimple, t('landing.s2', 'Upload your X-ray'), t('landing.s2b', 'A photo or scan of a frontal chest X-ray. JPG, PNG or WEBP.')],
-    [Scan, t('landing.s3', 'Instant analysis'), t('landing.s3b', 'Quality check, 18 findings, a TB score and a heatmap.')],
+    [Scan, t('landing.s3', 'Instant analysis'), t('landing.s3b', 'Quality check, 18 findings, a tuberculosis score and a heatmap.')],
     [FileText, t('landing.s4', 'Your report and doctors'), t('landing.s4b', 'Plain next steps in English or Urdu, and doctors near you.')],
   ];
   const playing = !paused && inView && !reduce;
@@ -338,13 +338,13 @@ function FindingsExplorer() {
   const ur = i18n.language === 'ur';
   const [sel, setSel] = useState('TB');
   const info = sel === 'TB'
-    ? (ur ? 'ٹی بی کے آثار کے لیے خاص طور پر تربیت یافتہ اسکور، ایک واضح خطرے کی سطح کے ساتھ۔' : 'A score trained specifically on TB X-rays, turned into a clear risk level with next steps.')
+    ? (ur ? 'تپ دق کے آثار کے لیے خاص طور پر تربیت یافتہ اسکور، ایک واضح خطرے کی سطح کے ساتھ۔' : 'A score trained specifically on tuberculosis X-rays, turned into a clear risk level with next steps.')
     : L(FINDING_INFO[sel], i18n.language);
   return (
     <div>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="chip font-medium" aria-pressed={sel === 'TB'} onClick={() => setSel('TB')}>
-          {ur ? 'ٹی بی کا امکان' : 'Tuberculosis likelihood'}
+          {ur ? 'تپ دق کا امکان' : 'Tuberculosis likelihood'}
         </button>
         {FINDINGS.map((f) => (
           <button key={f} type="button" className="chip" aria-pressed={sel === f} onClick={() => setSel(f)}>
@@ -355,7 +355,7 @@ function FindingsExplorer() {
       <div className="mt-5 min-h-[76px] rounded-[10px] border border-line bg-surface p-4" aria-live="polite">
         <AnimatePresence mode="wait">
           <motion.div key={sel} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.18 }}>
-            <p className="font-medium">{sel === 'TB' ? (ur ? 'ٹی بی کا امکان' : 'Tuberculosis likelihood') : findingLabel(sel, i18n.language)}</p>
+            <p className="font-medium">{sel === 'TB' ? (ur ? 'تپ دق کا امکان' : 'Tuberculosis likelihood') : findingLabel(sel, i18n.language)}</p>
             <p className="mt-1 text-ink-2">{info || t('landing.findingGeneric', 'Flagged with a score and a plain-language note when it shows up.')}</p>
           </motion.div>
         </AnimatePresence>
@@ -423,7 +423,7 @@ export default function Landing() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_2fr]">
           <Reveal>
             <p className="eyebrow">{t('landing.checks', 'What it checks')}</p>
-            <h2 className="mt-3 text-[28px]">{t('landing.checksT', 'TB likelihood, plus 18 other chest findings.')}</h2>
+            <h2 className="mt-3 text-[28px]">{t('landing.checksT', 'Tuberculosis likelihood, plus 18 other chest findings.')}</h2>
             <p className="mt-3 text-ink-2">{t('landing.checksB2', 'Tap any finding to see what it means in plain language.')}</p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -452,7 +452,7 @@ export default function Landing() {
           </Reveal>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
             {[
-              [t('landing.l1', 'Not a diagnosis'), t('landing.l1b', 'It is a screening suggestion. A doctor decides, and TB is confirmed with a sputum test.')],
+              [t('landing.l1', 'Not a diagnosis'), t('landing.l1b', 'It is a screening suggestion. A doctor decides, and tuberculosis is confirmed with a sputum test.')],
               [t('landing.l2', 'Best with clear X-rays'), t('landing.l2b', 'Accuracy on local X-rays and phone photos of films may be lower.')],
               [t('landing.l3', 'Needs a frontal chest X-ray'), t('landing.l3b', 'Lateral views and children’s X-rays are less reliable.')],
             ].map(([h, b], i) => (

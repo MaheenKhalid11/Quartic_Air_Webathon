@@ -62,7 +62,7 @@ export function Inbox() {
                     {c.scan?.patientSnapshot?.name} · {c.scan?.patientSnapshot?.age} yrs
                   </span>
                   <LevelBadge level={c.scan?.level} />
-                  <span className="block font-mono text-xs text-ink-3">{fmtDate(c.createdAt, 'en', true)} · TB {pct(c.scan?.tb?.score)}</span>
+                  <span className="block font-mono text-xs text-ink-3">{fmtDate(c.createdAt, 'en', true)} · Tuberculosis {pct(c.scan?.tb?.score)}</span>
                 </span>
                 <span className={`font-mono text-xs uppercase ${c.status === 'sent' ? 'text-risk-high' : c.status === 'responded' ? 'text-accent' : 'text-ink-3'}`}>{c.status === 'sent' ? 'new' : c.status}</span>
               </Link>

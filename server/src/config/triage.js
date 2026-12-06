@@ -37,14 +37,14 @@ export const FINDING_INFO = {
 
 const STEPS = {
   highSpecialist: { en: 'See a chest specialist within 2–3 days and take this report with you.', ur: '2 سے 3 دن کے اندر سینے کے ماہر ڈاکٹر سے ملیں اور یہ رپورٹ ساتھ لے جائیں۔' },
-  sputum: { en: 'Ask for a sputum GeneXpert test. It is free at government TB centres.', ur: 'بلغم کا جین ایکسپرٹ ٹیسٹ کروائیں۔ یہ سرکاری ٹی بی مراکز پر مفت ہے۔' },
+  sputum: { en: 'Ask for a sputum GeneXpert test. It is free at government tuberculosis centres.', ur: 'بلغم کا جین ایکسپرٹ ٹیسٹ کروائیں۔ یہ سرکاری تپ دق مراکز پر مفت ہے۔' },
   cover: { en: 'Until you are tested, cover your mouth when coughing and keep rooms ventilated.', ur: 'ٹیسٹ ہونے تک کھانستے وقت منہ ڈھانپیں اور کمروں کو ہوادار رکھیں۔' },
   moderateDoctor: { en: 'See a doctor within the next week and show them this report.', ur: 'اگلے ہفتے کے اندر کسی ڈاکٹر سے ملیں اور انہیں یہ رپورٹ دکھائیں۔' },
-  moderateSputum: { en: 'If you have had a cough for 2 weeks or more, ask about a sputum test for TB.', ur: 'اگر آپ کو 2 ہفتے یا زیادہ سے کھانسی ہے تو ٹی بی کے لیے بلغم کے ٹیسٹ کا پوچھیں۔' },
+  moderateSputum: { en: 'If you have had a cough for 2 weeks or more, ask about a sputum test for tuberculosis.', ur: 'اگر آپ کو 2 ہفتے یا زیادہ سے کھانسی ہے تو تپ دق کے لیے بلغم کے ٹیسٹ کا پوچھیں۔' },
   lowSymptoms: { en: 'Your X-ray looks low-risk, but symptoms lasting over 2 weeks still need a doctor’s check.', ur: 'آپ کا ایکسرے کم خطرے والا لگتا ہے، لیکن 2 ہفتے سے زیادہ رہنے والی علامات کے لیے پھر بھی ڈاکٹر کا معائنہ ضروری ہے۔' },
   lowNone: { en: 'No strong signs were found. If new symptoms appear, see a doctor.', ur: 'کوئی واضح علامت نہیں ملی۔ اگر نئی علامات ظاہر ہوں تو ڈاکٹر سے ملیں۔' },
   keepRecord: { en: 'Keep this report so a future X-ray can be compared with it.', ur: 'یہ رپورٹ سنبھال کر رکھیں تاکہ آئندہ ایکسرے کا اس سے موازنہ کیا جا سکے۔' },
-  contact: { en: 'Because you were in close contact with a TB patient, ask your doctor about TB screening for your household.', ur: 'چونکہ آپ ٹی بی کے مریض کے قریب رہے ہیں، اپنے گھر والوں کی ٹی بی اسکریننگ کے بارے میں ڈاکٹر سے پوچھیں۔' },
+  contact: { en: 'Because you were in close contact with a tuberculosis patient, ask your doctor about tuberculosis screening for your household.', ur: 'چونکہ آپ تپ دق کے مریض کے قریب رہے ہیں، اپنے گھر والوں کی تپ دق اسکریننگ کے بارے میں ڈاکٹر سے پوچھیں۔' },
   hemoptysis: { en: 'Coughing blood needs prompt attention. If it is heavy, go to an emergency department now.', ur: 'خون والی کھانسی پر فوری توجہ ضروری ہے۔ اگر زیادہ ہو تو ابھی ایمرجنسی جائیں۔' },
   Effusion: { en: 'Mention fluid around the lungs (effusion) to your doctor.', ur: 'اپنے ڈاکٹر کو پھیپھڑوں کے گرد پانی (ایفیوژن) کے بارے میں بتائیں۔' },
   Cardiomegaly: { en: 'The heart looks enlarged on this X-ray. Ask your doctor whether a heart check is needed.', ur: 'اس ایکسرے میں دل بڑا دکھائی دیتا ہے۔ ڈاکٹر سے پوچھیں کہ کیا دل کا معائنہ ضروری ہے۔' },

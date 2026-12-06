@@ -71,7 +71,7 @@ export function SymptomScreen({ scan }) {
     <section>
       <h3 className="text-[20px]">{lang === 'ur' ? 'علامات کی اسکریننگ' : 'Symptom screen'}</h3>
       <p className="mt-1 text-sm text-ink-2">
-        {lang === 'ur' ? 'ڈبلیو ایچ او کی ٹی بی اسکریننگ علامات:' : 'WHO TB screening symptoms reported:'} <span className="font-mono">{who.length}/4</span> ·{' '}
+        {lang === 'ur' ? 'ڈبلیو ایچ او کی تپ دق اسکریننگ علامات:' : 'WHO tuberculosis screening symptoms reported:'} <span className="font-mono">{who.length}/4</span> ·{' '}
         {lang === 'ur' ? 'علامات اسکور' : 'Symptom score'} <span className="font-mono">{pct(scan.symptomScore)}</span>
       </p>
       {reported.length ? (
@@ -148,15 +148,15 @@ export function AboutResult({ scan, metrics }) {
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
         <dt className="text-ink-3">{ur ? 'علامات ماڈل' : 'Findings model'}</dt>
         <dd className="font-mono">{scan.modelInfo?.findingsModel}</dd>
-        <dt className="text-ink-3">{ur ? 'ٹی بی ماڈل' : 'TB model'}</dt>
-        <dd className="font-mono">{scan.tb?.method === 'heuristic' ? 'Heuristic estimate (TB model not loaded)' : scan.modelInfo?.tbHead}</dd>
+        <dt className="text-ink-3">{ur ? 'تپ دق ماڈل' : 'Tuberculosis model'}</dt>
+        <dd className="font-mono">{scan.tb?.method === 'heuristic' ? 'Heuristic estimate (Tuberculosis model not loaded)' : scan.modelInfo?.tbHead}</dd>
         <dt className="text-ink-3">{ur ? 'وقت' : 'Inference'}</dt>
         <dd className="font-mono">{scan.modelInfo?.inferenceMs} ms</dd>
         <dt className="text-ink-3">{ur ? 'رپورٹ متن' : 'Report text'}</dt>
         <dd className="font-mono">{scan.report?.source}</dd>
         {m && (
           <>
-            <dt className="text-ink-3">{ur ? 'ٹیسٹ نتائج' : 'TB test metrics'}</dt>
+            <dt className="text-ink-3">{ur ? 'ٹیسٹ نتائج' : 'Tuberculosis test metrics'}</dt>
             <dd className="font-mono">
               AUC {m.roc_auc} · acc {pct(m.accuracy)} · sens {pct(m.sensitivity)} · spec {pct(m.specificity)}
               <span className="block text-xs text-ink-3">n={metrics.n?.test} test images, {metrics.dataset}</span>
@@ -181,9 +181,9 @@ export function ReportBody({ scan, consults, metrics, extra }) {
       <ReportHeader scan={scan} />
       <LevelCard level={scan.level} summary={r.summary} />
       <section className="flex flex-col items-center rounded-[10px] border border-line bg-surface p-5">
-        <p className="eyebrow self-start">{i18n.language === 'ur' ? 'ٹی بی کا امکان' : 'TB likelihood'}</p>
+        <p className="eyebrow self-start">{i18n.language === 'ur' ? 'تپ دق کا امکان' : 'Tuberculosis likelihood'}</p>
         <Gauge value={scan.tb?.score ?? 0} />
-        {scan.tb?.method === 'heuristic' && <p className="mt-2 text-xs text-risk-mid">Heuristic estimate (TB model not loaded)</p>}
+        {scan.tb?.method === 'heuristic' && <p className="mt-2 text-xs text-risk-mid">Heuristic estimate (Tuberculosis model not loaded)</p>}
       </section>
       {scan.quality?.warnings?.length > 0 && (
         <ul className="rounded-[10px] border border-risk-mid/40 bg-surface p-4 text-sm text-ink-2">

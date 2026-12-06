@@ -72,7 +72,7 @@ export function Gauge({ value, animate = true }) {
   const color = value >= 0.7 ? 'var(--risk-high)' : value >= 0.35 ? 'var(--risk-mid)' : 'var(--risk-low)';
   return (
     <div className="flex flex-col items-center" dir="ltr">
-      <svg viewBox="0 0 180 100" className="w-[200px]" role="img" aria-label={`TB model score ${pct(value)}`}>
+      <svg viewBox="0 0 180 100" className="w-[200px]" role="img" aria-label={`Tuberculosis model score ${pct(value)}`}>
         <path d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="var(--line)" strokeWidth="14" strokeLinecap="round" />
         <path
           d="M20 90 A70 70 0 0 1 160 90"
@@ -101,8 +101,8 @@ export function Disclaimer({ className = '' }) {
     <p className={`flex gap-2 text-sm text-ink-2 ${className}`}>
       <Info size={18} className="mt-0.5 shrink-0" aria-hidden />
       {i18n.language === 'ur'
-        ? 'سینا اسکین صرف اسکریننگ کی تجویز دیتا ہے، تشخیص نہیں۔ ہر نتیجے کی تصدیق کسی مستند ڈاکٹر سے کروائیں، اور ٹی بی کے لیے بلغم کا ٹیسٹ ضروری ہے۔'
-        : 'SeenaScan gives a screening suggestion, not a diagnosis. Every result should be confirmed by a qualified doctor and, for TB, a sputum test.'}
+        ? 'سینا اسکین صرف اسکریننگ کی تجویز دیتا ہے، تشخیص نہیں۔ ہر نتیجے کی تصدیق کسی مستند ڈاکٹر سے کروائیں، اور تپ دق کے لیے بلغم کا ٹیسٹ ضروری ہے۔'
+        : 'SeenaScan gives a screening suggestion, not a diagnosis. Every result should be confirmed by a qualified doctor and, for tuberculosis, a sputum test.'}
     </p>
   );
 }

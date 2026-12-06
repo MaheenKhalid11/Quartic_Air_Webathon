@@ -117,7 +117,7 @@ export function PrintReport() {
       <section className="mt-4 border-s-4 p-3" style={{ borderColor: LEVEL_META[scan.level].color }}>
         <p className="text-[18px] font-semibold" style={{ color: LEVEL_META[scan.level].color }}>{L(LEVEL_META[scan.level], lang)}</p>
         <p className="mt-1">{r.summary}</p>
-        <p className="mt-2 font-mono">{ur ? 'ٹی بی ماڈل اسکور' : 'TB model score'}: {pct(scan.tb.score)} · {ur ? 'علامات اسکور' : 'Symptom score'}: {pct(scan.symptomScore)}</p>
+        <p className="mt-2 font-mono">{ur ? 'تپ دق ماڈل اسکور' : 'Tuberculosis model score'}: {pct(scan.tb.score)} · {ur ? 'علامات اسکور' : 'Symptom score'}: {pct(scan.symptomScore)}</p>
       </section>
       <div className="mt-4 grid grid-cols-2 gap-6">
         <section>
@@ -172,9 +172,9 @@ export function AboutModel() {
         {[
           ['Quality check', 'The image is checked for size, brightness, flatness and colour. Colour photos, blank images and non-X-rays are stopped before any result is shown.'],
           ['18 chest findings', 'A DenseNet-121 model from the open-source TorchXRayVision project (weights “densenet121-res224-all”, trained on several large public chest X-ray datasets) scores 18 findings such as effusion, consolidation and cardiomegaly.'],
-          ['TB likelihood', 'A small logistic-regression layer, trained by us on the frozen features of that model, estimates how strongly the image resembles tuberculosis cases.'],
-          ['Heatmap', 'Grad-CAM highlights the regions that pushed the TB score up the most. It shows where the model looked, not a lesion outline.'],
-          ['Triage', 'The TB score is combined with reported symptoms (WHO screening symptoms, TB contact, diabetes and others) to choose a suggestion level and next steps. These thresholds support screening and are not clinically validated.'],
+          ['Tuberculosis likelihood', 'A small logistic-regression layer, trained by us on the frozen features of that model, estimates how strongly the image resembles tuberculosis cases.'],
+          ['Heatmap', 'Grad-CAM highlights the regions that pushed the tuberculosis score up the most. It shows where the model looked, not a lesion outline.'],
+          ['Triage', 'The tuberculosis score is combined with reported symptoms (WHO screening symptoms, tuberculosis contact, diabetes and others) to choose a suggestion level and next steps. These thresholds support screening and are not clinically validated.'],
         ].map(([h, b], i) => (
           <li key={h} className="grid grid-cols-[40px_1fr] gap-2 border-t border-line pt-4">
             <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
@@ -205,7 +205,7 @@ export function AboutModel() {
       <section className="mt-12 border-t border-line pt-6">
         <h2 className="text-[28px]">Limitations</h2>
         <ul className="mt-4 list-disc space-y-2 ps-5 text-ink-2">
-          <li>Screening suggestion only, not a diagnosis. Every result should be confirmed by a doctor and, for TB, a sputum test.</li>
+          <li>Screening suggestion only, not a diagnosis. Every result should be confirmed by a doctor and, for tuberculosis, a sputum test.</li>
           <li>Models are trained mostly on non-Pakistani datasets. Performance on local X-rays and phone photos of films may be lower.</li>
           <li>Requires a frontal (PA/AP) chest X-ray. Lateral views and children’s X-rays are less reliable.</li>
           <li>Doctor feedback (agree / disagree and notes) is stored to support future retraining on local data, only for scans whose owners consented.</li>
@@ -213,7 +213,7 @@ export function AboutModel() {
       </section>
       <section className="mt-12 border-t border-line pt-6 text-sm text-ink-2">
         <h2 className="text-[20px] text-ink">Credits</h2>
-        <p className="mt-2">TB dataset: Tuberculosis (TB) Chest X-ray Database, Tawsifur Rahman, Amith Khandakar et al., Qatar University and University of Dhaka (Kaggle). Findings model: TorchXRayVision, Cohen et al. Sample images on this site come from the dataset’s held-out test split. Maps © OpenStreetMap contributors.</p>
+        <p className="mt-2">Training data: Tuberculosis Chest X-ray Database, Tawsifur Rahman, Amith Khandakar et al., Qatar University and University of Dhaka (Kaggle). Findings model: TorchXRayVision, Cohen et al. Sample images on this site come from the dataset’s held-out test split. Maps © OpenStreetMap contributors.</p>
       </section>
     </main>
   );

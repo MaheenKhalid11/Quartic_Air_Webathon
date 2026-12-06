@@ -1,7 +1,7 @@
 {
   "model": "logreg-v1",
   "backbone": "densenet121-res224-all",
-  "dataset": "Tuberculosis (TB) Chest X-ray Database (Rahman et al., Kaggle)",
+  "dataset": "Tuberculosis Chest X-ray Database (Rahman et al., Kaggle)",
   "n": {
     "train": 980,
     "val": 210,

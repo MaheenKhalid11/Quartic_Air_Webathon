@@ -4,7 +4,7 @@ import { env } from '../config/env.js';
 const TEMPLATES = {
   low: {
     en: 'This X-ray does not show strong patterns linked to tuberculosis or the other findings we check. This is not a diagnosis. If you have symptoms, a doctor should still examine you.',
-    ur: 'اس ایکسرے میں ٹی بی یا دیگر جانچی گئی علامات سے جڑے واضح آثار نظر نہیں آتے۔ یہ تشخیص نہیں ہے۔ اگر آپ کو علامات ہیں تو پھر بھی ڈاکٹر سے معائنہ کروائیں۔',
+    ur: 'اس ایکسرے میں تپ دق یا دیگر جانچی گئی علامات سے جڑے واضح آثار نظر نہیں آتے۔ یہ تشخیص نہیں ہے۔ اگر آپ کو علامات ہیں تو پھر بھی ڈاکٹر سے معائنہ کروائیں۔',
   },
   moderate: {
     en: 'This X-ray shows some patterns that a doctor should look at. This is not a diagnosis. Please see a doctor within the next week and take this report with you.',
@@ -12,7 +12,7 @@ const TEMPLATES = {
   },
   high: {
     en: 'This X-ray shows patterns sometimes seen in tuberculosis. This is not a diagnosis. Please see a chest specialist within the next few days and ask for a sputum test.',
-    ur: 'اس ایکسرے میں ایسے آثار ہیں جو بعض اوقات ٹی بی میں دیکھے جاتے ہیں۔ یہ تشخیص نہیں ہے۔ براہ کرم اگلے چند دنوں میں سینے کے ماہر سے ملیں اور بلغم کا ٹیسٹ کروائیں۔',
+    ur: 'اس ایکسرے میں ایسے آثار ہیں جو بعض اوقات تپ دق میں دیکھے جاتے ہیں۔ یہ تشخیص نہیں ہے۔ براہ کرم اگلے چند دنوں میں سینے کے ماہر سے ملیں اور بلغم کا ٹیسٹ کروائیں۔',
   },
 };
 
