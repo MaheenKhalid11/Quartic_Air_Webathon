@@ -1,0 +1,13 @@
+# Install CPU PyTorch first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+torchxrayvision
+grad-cam
+scikit-learn
+scikit-image
+Pillow
+numpy
+joblib
